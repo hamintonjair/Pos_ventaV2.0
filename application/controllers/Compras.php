@@ -481,7 +481,7 @@ class Compras extends CI_Controller {
             $pdf->Cell( 16, 5, 'Anulado', 0, 1, 'R' );
 
         } else {
-            $pdf->Cell( 20, 5, 'Completado', 0, 1, 'R' );
+            $pdf->Cell( 21, 5, 'Completado', 0, 1, 'R' );
 
         }
         $pdf->SetFont( 'Arial', 'B', 8 );

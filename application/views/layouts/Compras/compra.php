@@ -171,7 +171,7 @@
                         <div class='modal-footer'>
                             <button id='btnActionForm' type='button' class='btn btn-primary'
                                 onclick='generarCompra()'><span id='btnText'>
-                                    Cobrar</span></button>
+                                    Pagar</span></button>
                             <button type='button' class='btn btn-secondary' data-dismiss='modal'>Close</button>
                         </div>
                     </form>

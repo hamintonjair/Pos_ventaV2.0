@@ -552,7 +552,8 @@ class Taller extends CI_Controller{
                   
                 }
          }else{
-   
+
+  
                  if($costo == $pago){
 
                     $data = $this->TallerModel->updateParqueo($pago,$detalles,$motivo,$idParqueo  );

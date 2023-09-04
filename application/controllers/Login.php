@@ -4,8 +4,8 @@ class Login extends CI_Controller{
     public function __construct()
     {
         session_start(); 
-        if(!empty($_SESSION['activo'])){
-            echo '<script>window.location.href="http://localhost/Pos_ventaV2.0/"</script>';				
+        if(isset($_SESSION['activo'])){
+            echo '<script>window.location.href="http://localhost/Pos_ventaV2.0/dashboard"</script>';				
        }      
         parent::__construct();
         $this->load->model('UsuariosModel');
@@ -54,7 +54,6 @@ class Login extends CI_Controller{
   //cerrar sesion
     public function logout(){
         
-    
         session_destroy();
         echo '<script>window.location.href="http://localhost/Pos_ventaV2.0/"</script>';				
 

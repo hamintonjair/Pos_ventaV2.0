@@ -63,8 +63,7 @@ class Ventas extends CI_Controller {
             } else {
                 $msg = ( array( 'modificado'=>false, 'post' => 'Producto no existe.' ) );
             }
-        }
-       
+        }       
         echo json_encode( $msg, JSON_UNESCAPED_UNICODE );
         die();
     }
@@ -73,7 +72,6 @@ class Ventas extends CI_Controller {
         $data = $this->VentasModel->getCliente( $cedula );
         echo json_encode( $data, JSON_UNESCAPED_UNICODE );
         die();
-
     }
     //ingresar detalles ventas
 
@@ -244,6 +242,22 @@ class Ventas extends CI_Controller {
     //generar pfd
     public function generarPDF( $id_venta ) {
 
+        // Ruta de la vista donde se encuentra el favicon
+    $rutaVista = base_url().'assets/img/';
+
+    // Nombre del archivo favicon
+    $nombreFavicon = 'logo.png';
+
+    // Ruta completa del favicon
+    $rutaFavicon = $rutaVista . $nombreFavicon;
+
+    // Obtener las dimensiones del favicon
+    $dimensiones = getimagesize($rutaFavicon);
+    $ancho = $dimensiones[0];
+    $alto = $dimensiones[1];
+
+// Agregar el favicon al documento PDF
+    $pdf->Image($rutaFavicon, 10, 10, $ancho, $alto);
         //traer datos d ela empresa
         $empresa = $this->VentasModel->getEmpresa();
 

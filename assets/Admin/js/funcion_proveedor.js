@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function() {
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
     $('#tableProveedores').dataTable({
         "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
         dom: 'lBfrtip',
@@ -77,7 +77,7 @@ function registrarProveedor(e) {
     const nombre = document.getElementById("nombre");
     const telefono = document.getElementById("telefono");
     const direccion = document.getElementById("direccion");
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
 
     if (nit.value == "" || razon_social.value == "" || nombre.value == "" || telefono.value == "" || direccion.value == "") {
 
@@ -148,7 +148,7 @@ function editarProveedor(id) {
     document.querySelector('#titleModal').innerHTML = "Actualizar Proveedor";
     document.querySelector('#frmProveedores').reset();
 
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
     $.ajax({
         url: base_url + 'Proveedores/editar/' + id,
         type: "GET",
@@ -170,7 +170,7 @@ function editarProveedor(id) {
 
 //eliminar
 function eliminarProveedor(id) {
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
             confirmButton: 'btn btn-success',
@@ -228,7 +228,7 @@ function eliminarProveedor(id) {
 }
 //reingresar usuario
 function reingresarProveedor(id) {
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
             confirmButton: 'btn btn-success',

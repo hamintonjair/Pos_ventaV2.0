@@ -20,7 +20,7 @@ function registrarTrabajador(e) {
         })
 
     } else {
-        let base_url = 'http://localhost/Pos_venta/';
+        let base_url = 'http://localhost/Pos_ventaV2.0/';
 
         const url = base_url + "Taller/registrarTrabajador";
         const frm = document.getElementById("frmEmpleado");
@@ -70,7 +70,7 @@ function registrarTrabajador(e) {
 
 //listar empleados
 document.addEventListener("DOMContentLoaded", function() {
-        let base_url = 'http://localhost/Pos_venta/';
+        let base_url = 'http://localhost/Pos_ventaV2.0/';
         $('#tableTrabajador').dataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
             dom: 'lBfrtip',
@@ -146,7 +146,7 @@ function editarEmpleado(id) {
     document.querySelector('#titleModal').innerHTML = "Actualizar Empleado";
     document.querySelector('#frmEmpleado').reset();
 
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
     $.ajax({
         url: base_url + 'Taller/editar/' + id,
         type: "GET",
@@ -168,7 +168,7 @@ function editarEmpleado(id) {
 }
 //eliminar empleado
 function eliminarEmpleado(id) {
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
             confirmButton: 'btn btn-success',
@@ -237,19 +237,19 @@ function openModalTrabajador() {
 }
 
 function irLavadero() {
-    let base_url = "http://localhost/Pos_venta/";
+    let base_url = "http://localhost/Pos_ventaV2.0/";
     window.location = base_url + "taller/lavadero"
 }
 //volver
 function volverEmpleado() {
-    let base_url = "http://localhost/Pos_venta/";
+    let base_url = "http://localhost/Pos_ventaV2.0/";
     window.location = base_url + "lavadero"
 }
 
 //listar lavado por empleado
 
 document.addEventListener("DOMContentLoaded", function() {
-        let base_url = 'http://localhost/Pos_venta/';
+        let base_url = 'http://localhost/Pos_ventaV2.0/';
         $('#tableLavado').dataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
             dom: 'lBfrtip',
@@ -321,7 +321,7 @@ document.addEventListener("DOMContentLoaded", function() {
     //listar montallanta por empleado
 
 document.addEventListener("DOMContentLoaded", function() {
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
     $('#tableMontallanta').dataTable({
         "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
         dom: 'lBfrtip',
@@ -413,7 +413,7 @@ function registrarLavado(e) {
         })
 
     } else {
-        let base_url = 'http://localhost/Pos_venta/';
+        let base_url = 'http://localhost/Pos_ventaV2.0/';
 
         const url = base_url + "Taller/registrarLavado";
         const frm = document.getElementById("frmLavadero");
@@ -472,7 +472,7 @@ function editarLavado(id) {
     document.querySelector('#titleModal').innerHTML = "Registrar salida de lavado";
     document.querySelector('#frmLavadero').reset();
 
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
     $.ajax({
         url: base_url + 'Taller/editarLavado/' + id,
         type: "GET",
@@ -503,7 +503,7 @@ function editarLavado(id) {
 
 //eliminar lavados
 function eliminarLavado(id) {
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
             confirmButton: 'btn btn-success',
@@ -578,7 +578,7 @@ function RegistrarPago() {
 }
 //pagos a empleados
 function PagoEmpleado() {
-    let base_url = "http://localhost/Pos_venta/";
+    let base_url = "http://localhost/Pos_ventaV2.0/";
     window.location = base_url + "taller/vistaPagos"
 }
 //pago empleado
@@ -597,7 +597,7 @@ function openModalPago() {
 $(document).ready(function() {
     $('#id_empleado').change(function() {
         var empleadoId = $(this).val();
-        let base_url = "http://localhost/Pos_venta/";
+        let base_url = "http://localhost/Pos_ventaV2.0/";
 
         // Realiza una solicitud AJAX para obtener el precio del empleado seleccionado
         $.ajax({
@@ -659,7 +659,7 @@ function registrarPago(e) {
         })
 
     } else {
-        let base_url = 'http://localhost/Pos_venta/';
+        let base_url = 'http://localhost/Pos_ventaV2.0/';
 
         const url = base_url + "Taller/pagoRealizado";
         const frm = document.getElementById("frmPago");
@@ -709,7 +709,7 @@ function registrarPago(e) {
 }
 //listar pagos registrados
 document.addEventListener("DOMContentLoaded", function() {
-        let base_url = 'http://localhost/Pos_venta/';
+        let base_url = 'http://localhost/Pos_ventaV2.0/';
         $('#tablePagos').dataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
             dom: 'lBfrtip',
@@ -778,7 +778,7 @@ document.addEventListener("DOMContentLoaded", function() {
     })
     //eliminar pagos
 function eliminarPago(id) {
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
             confirmButton: 'btn btn-success',
@@ -857,7 +857,7 @@ function registrarMontallanta(e) {
         })
 
     } else {
-        let base_url = 'http://localhost/Pos_venta/';
+        let base_url = 'http://localhost/Pos_ventaV2.0/';
 
         const url = base_url + "Taller/registrarMontallanta";
         const frm = document.getElementById("frmLavadero");
@@ -916,7 +916,7 @@ function editarMontallanta(id) {
     document.querySelector('#titleModal').innerHTML = "Registrar salida taller";
     document.querySelector('#frmLavadero').reset();
 
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
     $.ajax({
         url: base_url + 'Taller/editarMontallanta/' + id,
         type: "GET",
@@ -947,7 +947,7 @@ function editarMontallanta(id) {
 
 //eliminar lavados
 function eliminarMontallanta(id) {
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
             confirmButton: 'btn btn-success',
@@ -1037,6 +1037,7 @@ function RegistrarParqueo(e) {
     const estado = $("#estado").val();
     const costo = $("#costo").val();
     const motivo = $("#motivo").val();
+    $("#costo").removeAttr('disabled');
 
     if (nombre == "" || cedula == "" || telefono == "" || tipo_vehiculo == "" || placa == "" || estado == "" || costo == "" ||
         motivo == "") {
@@ -1050,7 +1051,7 @@ function RegistrarParqueo(e) {
         })
 
     } else {
-        let base_url = 'http://localhost/Pos_venta/';
+        let base_url = 'http://localhost/Pos_ventaV2.0/';
 
         const url = base_url + "Taller/registrarParqueo";
         const frm = document.getElementById("frmParqueadero");
@@ -1093,11 +1094,13 @@ function RegistrarParqueo(e) {
 
             }
         }
+        $("#costo").prop('disabled', false);
+
     }
 }
 //listar parqueo
 document.addEventListener("DOMContentLoaded", function() {
-        let base_url = 'http://localhost/Pos_venta/';
+        let base_url = 'http://localhost/Pos_ventaV2.0/';
         $('#tableParqueadero').dataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
             dom: 'lBfrtip',
@@ -1176,7 +1179,7 @@ function editarParqueo(id) {
     document.querySelector('#titleModal').innerHTML = "Registrar salida";
     document.querySelector('#frmParqueadero').reset();
 
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
     $.ajax({
         url: base_url + 'Taller/editarParqueo/' + id,
         type: "GET",
@@ -1218,7 +1221,7 @@ function editarParqueo(id) {
 
 function verParqueo(id) {
 
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
     $.ajax({
         url: base_url + 'Taller/verParqueo/' + id,
         type: "GET",
@@ -1248,7 +1251,7 @@ function verParqueo(id) {
 }
 //eliminar parqueo
 function eliminarParqueo(id) {
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
             confirmButton: 'btn btn-success',

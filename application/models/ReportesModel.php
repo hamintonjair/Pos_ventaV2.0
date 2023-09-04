@@ -64,7 +64,6 @@ class ReportesModel extends CI_Model {
         return $this->db->get()->result();
     }
     //reporte ventas por fecha
-
     public function getRangoFechas( $desde, $hasta ) {
         $this->db->select('c.id, c.fecha_cierre, SUM(c.total_ventas) AS ventas, SUM(c.monto_total) AS total, ca.caja');
         $this->db->from('cierre_caja c');
@@ -83,6 +82,7 @@ class ReportesModel extends CI_Model {
 
         $this->db->select('id, nombre');
         $this->db->from('proveedor');
+        $this->db->where('estado', 1);
         return $this->db->get()->result();
 
     }
@@ -108,6 +108,7 @@ class ReportesModel extends CI_Model {
         $this->db->join('datella_compras d', 'd.id_producto = pro.id');
         $this->db->join('compras c', 'c.id = d.id_compra');
         $this->db->join('pagos pa', 'pa.id_pago = c.tipoPago');
+        $this->db->where('c.estado', 1);
         return $this->db->get()->result();
 
     }

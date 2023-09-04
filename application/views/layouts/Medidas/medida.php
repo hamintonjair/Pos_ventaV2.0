@@ -24,7 +24,7 @@
                     <div class='table-responsive'>
                         <table class='table table-light table-hover table-bordered' id='tableMedidas'>
                             <thead class="thead-dark">
-                                <tr class="thead-dark">
+                                <tr>
                                     <th>#</th>
                                     <th>Nombre</th>                                
                                     <th>Corto</th>

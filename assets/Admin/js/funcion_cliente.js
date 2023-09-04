@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function() {
 
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
 
     $('#tableClientes').dataTable({
         "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
@@ -90,7 +90,7 @@ function registrarCliente(e) {
         })
 
     } else {
-        let base_url = 'http://localhost/Pos_venta/';
+        let base_url = 'http://localhost/Pos_ventaV2.0/';
 
         const url = base_url + "Clientes/registrarCliente";
         const frm = document.getElementById("frmCliente");
@@ -138,7 +138,7 @@ function registrarCliente(e) {
 
 }
 document.addEventListener("DOMContentLoaded", function() {
-        let base_url = 'http://localhost/Pos_venta/';
+        let base_url = 'http://localhost/Pos_ventaV2.0/';
 
         $('#tableClientesEliminados').dataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
@@ -208,13 +208,13 @@ document.addEventListener("DOMContentLoaded", function() {
     })
     //eliminado
 function clienteEliminado() {
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
 
     window.location = base_url + "Clientes/clienteEliminado";
 }
 //vaciar cliente
 function clienteVaciar() {
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
 
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
@@ -273,7 +273,7 @@ function clienteVaciar() {
 }
 //volver
 function volverCliente() {
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
 
     window.location = base_url + "clientes";
 }
@@ -286,7 +286,7 @@ function editarCliente(id) {
     document.querySelector('#titleModal').innerHTML = "Actualizar Cliente";
     document.querySelector('#frmCliente').reset();
 
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
     $.ajax({
         url: base_url + 'clientes/editar/' + id,
         type: "GET",
@@ -307,7 +307,7 @@ function editarCliente(id) {
 
 //eliminar
 function eliminarCliente(id) {
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
 
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
@@ -366,7 +366,7 @@ function eliminarCliente(id) {
 }
 //reingresar cliente
 function reingresarCliente(id) {
-    let base_url = 'http://localhost/Pos_venta/';
+    let base_url = 'http://localhost/Pos_ventaV2.0/';
 
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
