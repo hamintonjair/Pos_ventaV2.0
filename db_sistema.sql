@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 04-07-2023 a las 18:07:10
--- Versión del servidor: 10.4.28-MariaDB
--- Versión de PHP: 8.1.17
+-- Tiempo de generación: 13-05-2024 a las 23:17:46
+-- Versión del servidor: 10.4.32-MariaDB
+-- Versión de PHP: 8.1.25
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -205,6 +205,13 @@ CREATE TABLE `detalle` (
   `cantidad` int(11) NOT NULL,
   `sub_total` decimal(10,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
+
+--
+-- Volcado de datos para la tabla `detalle`
+--
+
+INSERT INTO `detalle` (`id`, `id_producto`, `id_usuario`, `precio`, `cantidad`, `sub_total`) VALUES
+(11, 2, 1, 2000.00, 2, 4000.00);
 
 -- --------------------------------------------------------
 
@@ -490,7 +497,7 @@ INSERT INTO `parqueadero` (`id`, `nombre`, `cedula`, `telefono`, `tipo_vehiculo`
 (1, 'Luz Asprilla', '343545', '3123334345', 'Carro', 'taxi', 'BYE 36D', 'No Aplica', 'Tres Dias', 30000.00, 30000.00, '', '2023-07-03 22:57:21', 'Ingreso'),
 (2, 'Divan Mena', '68689773', '3125656778', 'Carro', 'taxi', 'byd d89', 'No Aplica', '24 Horas', 3000.00, 3000.00, '', '2023-07-03 23:09:48', 'Salida'),
 (4, 'Johan Mena', '7392388', '3123483878', 'Carro', 'toyota', 'fg9-f89d', 'No Aplica', 'Tres Dias', 5000.00, 5000.00, '', '2023-07-03 23:11:24', 'Salida'),
-(5, 'Haminton Jair', '57567889', '3235678990', 'Carro', 'particular', 'g89-jg9', 'Bueno', 'Una Semana', 150000.00, 0.00, '', '2023-07-03 23:13:59', 'Ingreso'),
+(5, 'Haminton Jair', '57567889', '3235678990', 'Carro', 'particular', 'g89-jg9', 'Bueno', 'Una Semana', 150000.00, 150000.00, '', '2023-07-03 23:13:59', 'Salida'),
 (6, 'gggg', '5555', '5555', 'Carro', 'ffff', 'BYE 36D', 'Bueno', '24 Horas', 1555.00, 0.00, '', '2023-07-04 14:18:21', 'Ingreso'),
 (7, 'Fernando Cuesta', '3445443', '313454', 'Carro', 'taxi', 'bye 36d', 'No Aplica', '24 Horas', 3000.00, 0.00, '', '2023-07-04 14:31:29', 'Ingreso'),
 (8, 'prueba', '1234', '1234', 'Motocicleta', 'taxi', 'bye 36d', 'Bueno', 'Dos Horas', 1111.00, 0.00, '', '2023-07-04 15:04:20', 'Ingreso'),
@@ -858,7 +865,7 @@ ALTER TABLE `datella_compras`
 -- AUTO_INCREMENT de la tabla `detalle`
 --
 ALTER TABLE `detalle`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT de la tabla `detalle_lavado`
@@ -882,7 +889,7 @@ ALTER TABLE `detalle_permisos`
 -- AUTO_INCREMENT de la tabla `detalle_temp`
 --
 ALTER TABLE `detalle_temp`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT de la tabla `detalle_ventas`

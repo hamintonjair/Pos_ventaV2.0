@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", function() {
     let base_url = 'http://localhost/Pos_ventaV2.0/';
 
     $('#tableProductosEliminados').dataTable({
-        "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
+        "language": { "url": "//cdn.datatables.net/plug-ins/2.0.3/i18n/es-ES.json" },
         dom: 'lBfrtip',
         "columnDefs": [
             { 'className': "textcenter", "targets": [7] }, //accion
