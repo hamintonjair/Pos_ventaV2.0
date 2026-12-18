@@ -7,7 +7,7 @@ class Cajas extends CI_Controller {
         session_start();
 
         if ( empty( $_SESSION[ 'activo' ] ) ) {
-            echo '<script>window.location.href="http://localhost/Pos_ventaV2.0/"</script>';	
+            echo '<script>window.location.href="/"</script>';	
         }
 
         parent::__construct();
@@ -28,7 +28,7 @@ class Cajas extends CI_Controller {
             $this->load->view('layouts/Cajas/caja');
             $this->load->view('layouts/Templates/footer_admin');
         }else{
-            echo '<script>window.location.href="http://localhost/Pos_ventaV2.0/Errors/permisos"</script>';	
+            echo '<script>window.location.href="/Errors/permisos"</script>';	
 
         }
        

@@ -4,7 +4,7 @@ let t_h_c;
 
 function buscarCodigo(e) {
     e.preventDefault();
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     if (e.which == 13) {
         const cod = document.getElementById("codigo2").value;
@@ -53,7 +53,7 @@ function buscarCodigo(e) {
 
 // //buscar por nombre
 function buscarNombreC() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     // const nomb = document.getElementById("nombre").value;
     const select = $("#nombre");
@@ -124,7 +124,7 @@ function filtrarProductosC() {
 function buscarProveedor(e) {
     e.preventDefault();
     if (e.which == 13) {
-        let base_url = 'http://localhost/Pos_ventaV2.0/';
+        let base_url = '/';
 
         const nit = document.getElementById("nit").value;
         const url = base_url + "Compras/buscarProveedor/" + nit;
@@ -203,7 +203,7 @@ function calcularPrecioC(e) {
     document.getElementById("sub_total").value = precio * cant;
     if (e.which == 13) {
         if (cant > 0) {
-            let base_url = 'http://localhost/Pos_ventaV2.0/';
+            let base_url = '/';
 
             const url = base_url + "Compras/ingresar";
             const frm = document.getElementById("frmCompra");
@@ -256,7 +256,7 @@ function calcularPrecioC(e) {
 
 //mostar detalles del producto de la compra
 function cargarDetalleC() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const url = base_url + "Compras/listarC";
     const http = new XMLHttpRequest();
@@ -296,7 +296,7 @@ function cargarDetalleC() {
 //eliminar detalle
 function deleteDetalleC(id) {
     id_producto = id;
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const url = base_url + "Compras/delete/" + id;
     const http = new XMLHttpRequest();
@@ -360,7 +360,7 @@ function generarCompra() {
         reverseButtons: true
     }).then((result) => {
         if (result.isConfirmed) {
-            let base_url = 'http://localhost/Pos_ventaV2.0/';
+            let base_url = '/';
 
             const url = base_url + "Compras/registrarCompra";
             const frm = document.getElementById("frmCompras");
@@ -407,7 +407,7 @@ function generarCompra() {
 
 //pago efectivo
 function compra() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const url = base_url + "Compras/TipoPago";
     const frm = document.getElementById("frmCerrarC");
@@ -422,7 +422,7 @@ function compra() {
 }
 //historial de compras
 document.addEventListener("DOMContentLoaded", function() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     $('#tableHistorial').dataTable({
         "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
@@ -509,7 +509,7 @@ function btnAnularC(id) {
         reverseButtons: true
     }).then((result) => {
         if (result.isConfirmed) {
-            let base_url = 'http://localhost/Pos_ventaV2.0/';
+            let base_url = '/';
 
             const url = base_url + "Compras/anularCompra/" + id;
             const http = new XMLHttpRequest();

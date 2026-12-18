@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     $('#tableMedidas').dataTable({
         "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function() {
 })
 
 document.addEventListener("DOMContentLoaded", function() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     $('#tableMedidasEliminado').dataTable({
         "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
@@ -135,13 +135,13 @@ document.addEventListener("DOMContentLoaded", function() {
 })
 
 function medidasEliminado() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     window.location = base_url + "Medidas/medidasEliminado";
 }
 
 function volverMedidas() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     window.location = base_url + "medidas";
 }
@@ -163,7 +163,7 @@ function registrarMedida(e) {
 
 
     } else {
-        let base_url = 'http://localhost/Pos_ventaV2.0/';
+        let base_url = '/';
 
         const url = base_url + "Medidas/registrarMedida";
         const frm = document.getElementById("frmMedida");
@@ -218,7 +218,7 @@ function editarMedida(id) {
     document.querySelector('#titleModal').innerHTML = "Actualizar Medida";
     document.querySelector('#frmMedida').reset();
 
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
     $.ajax({
         url: base_url + 'Medidas/editar/' + id,
         type: "GET",
@@ -239,7 +239,7 @@ function editarMedida(id) {
 //eliminar
 function eliminarMedida(id) {
 
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     // Verificar la relación del usuario
     $.ajax({
@@ -278,7 +278,7 @@ function eliminarMedida(id) {
 
 function eliminarMedi(id) {
 
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     // Eliminar el usuario
     $.ajax({
@@ -320,7 +320,7 @@ function eliminarMedi(id) {
 
 //reingresar caja
 function reingresarMedida(id) {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
@@ -378,7 +378,7 @@ function reingresarMedida(id) {
 }
 //vaciar medidas
 function medidasVaciar() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {

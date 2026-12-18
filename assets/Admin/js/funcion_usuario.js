@@ -1,6 +1,6 @@
 //listar usuarios
 document.addEventListener("DOMContentLoaded", function() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     $('#tableUsuarios').dataTable({
         "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
 //listar usuarios eliminados
 document.addEventListener("DOMContentLoaded", function() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     $('#tableUsuariosEliminados').dataTable({
         "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
@@ -162,7 +162,7 @@ function registrarUsuario(e) {
         })
 
     } else {
-        let base_url = 'http://localhost/Pos_ventaV2.0/';
+        let base_url = '/';
 
         const url = base_url + "Usuarios/registrarUser";
         const frm = document.getElementById("frmUsuarios");
@@ -220,7 +220,7 @@ function editarUsuario(id) {
     document.querySelector('#titleModal').innerHTML = "Actualizar Usuario";
     document.querySelector('#frmUsuarios').reset();
 
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
     $.ajax({
         url: base_url + 'Usuarios/editar/' + id,
         type: "GET",
@@ -241,12 +241,12 @@ function editarUsuario(id) {
 }
 //eliminado
 function usuarioEliminado() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
     window.location = base_url + "Usuarios/usuarioEliminado";
 }
 //vaciar usuario
 function usuarioVaciar() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
@@ -305,13 +305,13 @@ function usuarioVaciar() {
 }
 //volver
 function volverUsuarios() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
     window.location = base_url + "usuarios";
 }
 //eliminar
 function eliminarUsuario(id) {
 
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     // Verificar la relación del usuario
     $.ajax({
@@ -349,7 +349,7 @@ function eliminarUsuario(id) {
 };
 
 function eliminarUser(id) {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     // Eliminar el usuario
     $.ajax({
@@ -391,7 +391,7 @@ function eliminarUser(id) {
 
 //reingresar usuario
 function reingresarUsuario(id) {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
@@ -474,7 +474,7 @@ function frmPass(e) {
                 timer: 2200
             })
         } else {
-            let base_url = 'http://localhost/Pos_ventaV2.0/';
+            let base_url = '/';
 
             const url = base_url + "Usuarios/cambiarPass";
             const frm = document.getElementById("frmPass");
@@ -516,7 +516,7 @@ function frmPass(e) {
 //registrar permisos 
 function registrarPermisos(e) {
     e.preventDefault();
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const url = base_url + "Usuarios/RegistrarPermisos";
     const frm = document.getElementById("formulario")

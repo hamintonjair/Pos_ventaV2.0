@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     $('#tableProductos').dataTable({
         "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
 //productos eliminados
 document.addEventListener("DOMContentLoaded", function() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     $('#tableProductosEliminados').dataTable({
         "language": { "url": "//cdn.datatables.net/plug-ins/2.0.3/i18n/es-ES.json" },
@@ -159,13 +159,13 @@ document.addEventListener("DOMContentLoaded", function() {
 })
 
 function productosEliminados() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     window.location = base_url + "Productos/productosEliminados";
 }
 
 function volver() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     window.location = base_url + "productos";
 }
@@ -197,7 +197,7 @@ function registrarProducto(e) {
             // alert("Todos los campos son obligatorios", "info");
 
     } else {
-        let base_url = 'http://localhost/Pos_ventaV2.0/';
+        let base_url = '/';
 
         const url = base_url + "Productos/registrarProductos";
         const frm = document.getElementById("frmProductos");
@@ -259,7 +259,7 @@ function editarProducto(id) {
     document.querySelector('#titleModal').innerHTML = "Actualizar Producto";
     document.querySelector('#frmProductos').reset();
 
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
     $.ajax({
         url: base_url + 'Productos/editar/' + id,
         type: "GET",
@@ -325,7 +325,7 @@ function printBarcode(area) {
 
 function eliminarProducto(id) {
 
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     // Verificar la relación del usuario
     $.ajax({
@@ -364,7 +364,7 @@ function eliminarProducto(id) {
 
 function eliminarPro(id) {
 
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     // Eliminar el usuario
     $.ajax({
@@ -405,7 +405,7 @@ function eliminarPro(id) {
 }
 
 function productosVaciar() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
@@ -464,7 +464,7 @@ function productosVaciar() {
 }
 //reingresar producto
 function reingresarProducto(id) {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
@@ -551,7 +551,7 @@ function alert(msm, icon) {
 }
 //stock bajos
 function reportStock() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const url = base_url + "Dashboard/reportStock";
     const http = new XMLHttpRequest();
@@ -596,7 +596,7 @@ function reportStock() {
 }
 //productos mas vendidos
 function productosVendidos() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
     const url = base_url + "Dashboard/productosVendidos";
     const http = new XMLHttpRequest();
     http.open("GET", url, true);
@@ -638,7 +638,7 @@ function productosVendidos() {
 }
 //grafica
 function ganancias() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const yearInput = document.getElementById('id');
     const year = yearInput.value;

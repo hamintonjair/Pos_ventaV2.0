@@ -1,6 +1,6 @@
 //INVENTARIO STOCK BAJOS
 document.addEventListener("DOMContentLoaded", function() {
-        let base_url = 'http://localhost/Pos_ventaV2.0/';
+        let base_url = '/';
 
         $('#tableStockBajo').dataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
@@ -69,25 +69,25 @@ document.addEventListener("DOMContentLoaded", function() {
     })
     //vista productos bajos
 function productosBajos() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     window.location = base_url + "Inventario/stockBajos";
 }
 //entradas y salidas
 function EntradasSalidas() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     window.location = base_url + "Inventario/entradaSalida";
 }
 
 function volverInventario() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     window.location = base_url + "inventario";
 }
 //reporte de cierre
 document.addEventListener("DOMContentLoaded", function() {
-        let base_url = 'http://localhost/Pos_ventaV2.0/';
+        let base_url = '/';
 
         $('#tableReporteCierre').dataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", function() {
     })
     //INVENTARIO
 document.addEventListener("DOMContentLoaded", function() {
-        let base_url = 'http://localhost/Pos_ventaV2.0/';
+        let base_url = '/';
 
         $('#tableInventario').dataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
@@ -218,19 +218,19 @@ document.addEventListener("DOMContentLoaded", function() {
     })
     //vista reporte
 function ventasEmpleados() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     window.location = base_url + "Reportes/reporteEmpleado";
 }
 //volver a reportes
 function volverEmpleados() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     window.location = base_url + "reportes";
 }
 //buscar entrada y salida de productos
 function buscarEntradas() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const url = base_url + "Inventario/buscarEntradaSalida";
     const frm = document.getElementById("frmBuscar2");
@@ -267,7 +267,7 @@ function buscarEntradas() {
 //movimiento entradas y salidas
 
 document.addEventListener("DOMContentLoaded", function() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     $('#tableEntradaSalida').dataTable({
         "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
@@ -336,7 +336,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
 //buscar empleado
 function buscarEmpleados() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const url = base_url + "Reportes/buscarReporteEmpleado";
     const frm = document.getElementById("frmBuscar");
@@ -370,7 +370,7 @@ function buscarEmpleados() {
 }
 // reporte por empleado
 document.addEventListener("DOMContentLoaded", function() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     $('#tableReporteVentaEmpleado').dataTable({
         "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
@@ -435,7 +435,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
 //buscar ventas por mes
 function buscarMes() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const url = base_url + "Reportes/rangoFecha";
     const frm = document.getElementById("frmBuscarVentas");
@@ -474,14 +474,14 @@ function Todos() {
 
 //reportes de ventas por mes
 function reporteVentas() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     window.location = base_url + "Reportes/reporteVentasMes";
 }
 
 //reporte ventas por mes
 document.addEventListener("DOMContentLoaded", function() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     $('#tableReporteVentasMesaMes').dataTable({
         "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
@@ -544,19 +544,19 @@ document.addEventListener("DOMContentLoaded", function() {
 
 //vista reporte
 function comprasProveedor() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     window.location = base_url + "Reportes/reporteProveedor";
 }
 //volver a reportes
 function volverProveedor() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     window.location = base_url + "reportes";
 }
 //buscar compras proveedores
 function frmBuscarCompras() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const url = base_url + "Reportes/buscarComprasProveedor";
     const frm = document.getElementById("frmBuscarC");
@@ -591,7 +591,7 @@ function frmBuscarCompras() {
 
 }
 document.addEventListener("DOMContentLoaded", function() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     $('#tableReporteCompras').dataTable({
         "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
@@ -658,12 +658,12 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 //ganacias
 function irGanancias() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     window.location = base_url + "Reportes/ganacias";
 }
 document.addEventListener("DOMContentLoaded", function() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     $('#tableGanancias').dataTable({
 

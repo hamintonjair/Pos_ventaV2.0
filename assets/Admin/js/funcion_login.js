@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function() {
         e.preventDefault();
         const formData = new FormData(this);
 
-        let base_url = 'http://localhost/Pos_ventaV2.0/';
+        let base_url = '/';
         const usuarios = document.querySelector('#usuario').value;
         const clave = document.querySelector('#clave').value;
 

@@ -7,7 +7,7 @@ function buscarCodigoVenta(e) {
     if (e.which == 13) {
         const cod = document.getElementById("codigo2").value;
         cod_productoV = cod;
-        let base_url = 'http://localhost/Pos_ventaV2.0/';
+        let base_url = '/';
 
         const url = base_url + "Ventas/buscarVenta/" + cod;
         const http = new XMLHttpRequest();
@@ -51,7 +51,7 @@ function buscarCodigoVenta(e) {
 }
 //buscar por nombre
 function buscarNombre() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     // const nomb = document.getElementById("nombre").value;
     const select = $("#nombre");
@@ -119,7 +119,7 @@ function filtrarProductos() {
 function buscarCliente(e) {
     e.preventDefault();
     if (e.which == 13) {
-        let base_url = 'http://localhost/Pos_ventaV2.0/';
+        let base_url = '/';
 
         const cedula = document.getElementById("cedula").value;
         const url = base_url + "Ventas/buscarCliente/" + cedula;
@@ -160,7 +160,7 @@ function calcularPrecioVenta(e) {
     e.preventDefault();
 
 
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     var cant = $('#cantidad').val();
     var precio = $('#precio').val();
@@ -229,7 +229,7 @@ function calcularPrecioVenta(e) {
 //mostar detalles del producto de la compra
 
 function cargarDetalle() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const url = base_url + "Ventas/listar";
     $.ajax({
@@ -287,7 +287,7 @@ function calcularDescuento(e, id) {
     } else {
 
         if (e.which == 13) {
-            let base_url = 'http://localhost/Pos_ventaV2.0/';
+            let base_url = '/';
 
             const url = base_url + "Ventas/calcularDescuento/" + id + "/" + descuento;
             const http = new XMLHttpRequest();
@@ -323,7 +323,7 @@ function calcularDescuento(e, id) {
 //eliminar detalle
 function deleteDetalle(id) {
     id_producto = id;
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     const url = base_url + "Ventas/delete/" + id;
     const http = new XMLHttpRequest();
@@ -365,7 +365,7 @@ function efectivo(e) {
         efectivos = document.getElementById("efectivos").value;
         cambio = efectivos - Pagar;
         document.getElementById("devolver").value = new Intl.NumberFormat().format(cambio);
-        let base_url = 'http://localhost/Pos_ventaV2.0/';
+        let base_url = '/';
 
         const url = base_url + "Ventas/ingresarCambio";
         const frm = document.getElementById("frmCerrar");
@@ -437,7 +437,7 @@ function generarVenta() {
             reverseButtons: true
         }).then((result) => {
             if (result.isConfirmed) {
-                let base_url = 'http://localhost/Pos_ventaV2.0/';
+                let base_url = '/';
 
                 const url = base_url + "Ventas/registrarVenta/";
                 const frm = document.getElementById("frmVentas");
@@ -504,7 +504,7 @@ function btnAnularV(id) {
         reverseButtons: true
     }).then((result) => {
         if (result.isConfirmed) {
-            let base_url = 'http://localhost/Pos_ventaV2.0/';
+            let base_url = '/';
 
             const url = base_url + "Ventas/anularVenta/" + id;
             const http = new XMLHttpRequest();
@@ -549,7 +549,7 @@ function btnAnularV(id) {
 }
 //hostorial ventas
 document.addEventListener("DOMContentLoaded", function() {
-    let base_url = 'http://localhost/Pos_ventaV2.0/';
+    let base_url = '/';
 
     $('#tableHistorialVentas').dataTable({
         "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },

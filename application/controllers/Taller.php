@@ -5,7 +5,7 @@ class Taller extends CI_Controller{
     {
         session_start(); 
         if(empty($_SESSION['activo'])){
-            echo '<script>window.location.href="http://localhost/Pos_ventaV2.0/"</script>';				
+            echo '<script>window.location.href="/"</script>';				
        }      
         parent::__construct();
         $this->load->model('TallerModel');
@@ -24,7 +24,7 @@ class Taller extends CI_Controller{
             $this->load->view('layouts/Taller/empleado');
             $this->load->view('layouts/Templates/footer_admin');
         } else {
-            echo '<script>window.location.href="http://localhost/Pos_ventaV2.0/Errors/permisos"</script>';	
+            echo '<script>window.location.href="/Errors/permisos"</script>';	
         } 
        
     }
@@ -41,7 +41,7 @@ class Taller extends CI_Controller{
             $this->load->view('layouts/Taller/Lavadero/lavadero',$data);
             $this->load->view('layouts/Templates/footer_admin');
         } else {
-            echo '<script>window.location.href="http://localhost/Pos_ventaV2.0/Errors/permisos"</script>';	
+            echo '<script>window.location.href="/Errors/permisos"</script>';	
         } 
     }
     //registrar empleado
@@ -272,7 +272,7 @@ class Taller extends CI_Controller{
             $this->load->view('layouts/Taller/pagos',$data);
             $this->load->view('layouts/Templates/footer_admin');
         } else {
-            echo '<script>window.location.href="http://localhost/Pos_ventaV2.0/Errors/permisos"</script>';	
+            echo '<script>window.location.href="/Errors/permisos"</script>';	
         } 
     }
      //obtener acumulado de pago por lavado
@@ -359,7 +359,7 @@ class Taller extends CI_Controller{
             $this->load->view('layouts/Taller/Montallanta/montallanta',$data);
             $this->load->view('layouts/Templates/footer_admin');
         } else {
-            echo '<script>window.location.href="http://localhost/Pos_ventaV2.0/Errors/permisos"</script>';	
+            echo '<script>window.location.href="/Errors/permisos"</script>';	
         } 
     }
      //registro de montallanta
@@ -500,7 +500,7 @@ class Taller extends CI_Controller{
             $this->load->view('layouts/Taller/Parqueadero/parqueadero');
             $this->load->view('layouts/Templates/footer_admin');
         } else {
-            echo '<script>window.location.href="http://localhost/Pos_ventaV2.0/Errors/permisos"</script>';	
+            echo '<script>window.location.href="/Errors/permisos"</script>';	
         } 
     }
     //registro de parqueo
