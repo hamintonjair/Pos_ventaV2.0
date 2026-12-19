@@ -252,405 +252,453 @@ class Ventas extends CI_Controller {
 
 
     }
-    //generar pfd
+        private function _resolverLogoPdf($empresa) {
+        if (!empty($empresa) && !empty($empresa[0]->logo)) {
+            $logoData = $empresa[0]->logo;
+            if (preg_match('/^data:image\/(png|jpeg|jpg);base64,(.+)$/i', $logoData, $m)) {
+                $ext = strtolower($m[1]) === 'png' ? 'png' : 'jpg';
+                $type = $ext === 'png' ? 'PNG' : 'JPEG';
+                $tmp = tempnam(sys_get_temp_dir(), 'pos_logo_') . '.' . $ext;
+                $bin = base64_decode($m[2]);
+                if ($bin !== false && file_put_contents($tmp, $bin) !== false) {
+                    return array('path' => $tmp, 'type' => $type, 'temp' => true);
+                }
+            }
+        }
+        $candidates = array(
+            FCPATH . 'assets/img/logo.png',
+            FCPATH . 'Assets/img/logo.png'
+        );
+        foreach ($candidates as $c) {
+            if (file_exists($c)) {
+                return array('path' => $c, 'type' => 'PNG', 'temp' => false);
+            }
+        }
+        return null;
+    }
+
+    //generar pdf carta
     public function generarPDF( $id_venta ) {
-
-        // Ruta de la vista donde se encuentra el favicon
-    $rutaVista = base_url().'assets/img/';
-
-    // Nombre del archivo favicon
-    $nombreFavicon = 'logo.png';
-
-    // Ruta completa del favicon
-    $rutaFavicon = $rutaVista . $nombreFavicon;
-
-    // Obtener las dimensiones del favicon
-    $dimensiones = getimagesize($rutaFavicon);
-    $ancho = $dimensiones[0];
-    $alto = $dimensiones[1];
-
-// Agregar el favicon al documento PDF
-    $pdf->Image($rutaFavicon, 10, 10, $ancho, $alto);
-        //traer datos d ela empresa
         $empresa = $this->VentasModel->getEmpresa();
-
         $id_usuario = $_SESSION['id_usuario'];
-
         $usuario = $this->VentasModel->getUsuario( $id_usuario );
-        //descuento
-        $descuento = $this->VentasModel->getDescuento( $id_venta );
-        //traer datos de la compra
         $productos = $this->VentasModel->getVenta( $id_venta );
 
         require_once(APPPATH . 'libraries/fpdf/fpdf.php');
 
         $pdf = new FPDF( 'P', 'mm', 'letter', true );
+        $pdf->SetMargins( 15, 15, 15 );
+        $pdf->SetAutoPageBreak( true, 18 );
         $pdf->AddPage( 'PORTRAIT', 'letter' );
-        $pdf->setMargins( 15, 30, 20, 20 );
-        $pdf->setTitle( 'Reporte Venta' );
+        $pdf->SetTitle( 'Factura de Venta #' . $id_venta );
 
-        $pdf->Image( base_url().'assets/img/logo.png', 170, 50, 20, 20, 'png' );
+        // Encabezado superior moderno
+        $pdf->SetFillColor( 12, 118, 88 );
+        $pdf->Rect( 0, 0, 216, 36, 'F' );
 
-        $pdf->setFillColor( 77, 182, 172 );
-        $pdf->Rect( 0, 0, 220, 20, 'F' );
-
-        $pdf->Ln( 20 );
-
-        $pdf->SetFont( 'Arial', 'B', 14 );
-        $pdf->Cell( 0, 5, 'Factura de Venta ', 0, 1, 'C' );
-
-        foreach ( $productos['registro'] as $row ) {
-
-            $fecha = $row->fecha;
-            $nombre = $row->nombre;
-            $estado = $row->estado; 
-             
-        }
-        // $formattedFecha = date('Ymd_dmY', strtotime($fecha));
-
-        $pdf->Cell( 0, 5,   $empresa[0]->ciudad, 0, 1, 'C' );
-        $pdf->Ln( 10 );       
-
-        $pdf->SetFont( 'Arial', 'B', 12 );
-        $pdf->Cell( 35, 5, 'Fecha de venta: ', 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 12 );
-        $pdf->Cell( 20, 5, $fecha, 0, 1, 'L' );
-        
-        $pdf->SetFont( 'Arial', 'B', 12 );
-        $pdf->Cell( 26, 5, 'Empresa: ', 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 12 );
-        $pdf->Cell( 20, 5, $empresa[0]->nombre, 0, 1, 'L' );
-
-        $pdf->SetFont( 'Arial', 'B', 12 );
-        $pdf->Cell( 26, 5, 'Nit: ', 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 12 );
-        $pdf->Cell( 20, 5, $empresa[0]->nit, 0, 1, 'L' );
-
-        $pdf->SetFont( 'Arial', 'B', 12 );
-        $pdf->Cell( 26, 5, utf8_decode( 'Regimen: ' ), 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 12 );
-        $pdf->Cell( 20, 5, utf8_decode($empresa[0]->regimen), 0, 1, 'L' );
-
-        $pdf->SetFont( 'Arial', 'B', 12 );
-        $pdf->Cell( 26, 5, 'Resolucion: ' , 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 12 );
-        $pdf->Cell( 20, 5,  $empresa[0]->resolucion, 0, 1, 'L' );
-
-        $pdf->SetFont( 'Arial', 'B', 12 );
-        $pdf->Cell( 26, 5, utf8_decode( 'Teléfono: ' ), 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 12 );
-        $pdf->Cell( 20, 5, $empresa[0]->telefono, 0, 1, 'L' );
-
-        $pdf->SetFont( 'Arial', 'B', 12 );
-        $pdf->Cell( 26, 5, utf8_decode( 'Dirección: ' ), 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 12 );
-        $pdf->Cell( 20, 5, utf8_decode( $empresa[0]->direccion), 0, 1, 'L' );
-
-        $pdf->SetFont( 'Arial', 'B', 12 );
-        $pdf->Cell( 26, 5, 'Cajero: ', 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 12 );
-        $pdf->Cell( 20, 5, utf8_decode( $usuario[0]->nombre), 0, 1, 'L' );
-
-        $pdf->SetFont( 'Arial', 'B', 12 );
-        $pdf->Cell( 26, 5, 'Cliente: ', 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 12 );
-        $pdf->Cell( 20, 5, utf8_decode( $nombre ), 0, 1, 'L' );
-
-        $pdf->SetFont( 'Arial', 'B', 12 );
-        $pdf->Cell( 26, 5, 'Factura #: ', 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 12 );
-        $pdf->Cell( 20, 5, $id_venta, 0, 1, 'L' );
-
-
-        $pdf->SetFont( 'Arial', 'B', 12 );
-
-        $pdf->Cell( 110, 5, 'Estado de la venta:', 0, 0, 'R' );
-        $pdf->SetFont( 'Arial', '', 12 );
-        if ( $estado == 0 ) {
-            $pdf->Cell( 27, 5, 'Anulado', 0, 1, 'R' );
-
-        } else {
-            $pdf->Cell( 27, 5, 'Completado', 0, 1, 'R' );
-
+        $logoInfo = $this->_resolverLogoPdf($empresa);
+        if ($logoInfo) {
+            $pdf->SetFillColor( 255, 255, 255 );
+            $pdf->Rect( 15, 6, 24, 24, 'F' );
+            $pdf->Image( $logoInfo['path'], 16.5, 7.5, 21, 21, $logoInfo['type'] );
         }
 
-        $pdf->Ln();
-
-        $pdf->SetFont( 'Arial', 'B', 12 );
-        $pdf->Cell( 24, 5, utf8_decode( $empresa[0]->mensaje), 0, 1, 'J' );
-
-        //encabezado de productos
-        $pdf->Ln( 5 );
-
-        $pdf->setTextColor( 40, 40, 40 );
-        $pdf->setFillColor( 255, 255, 255 );
-
-        $pdf->SetDrawColor( 88, 88, 88 );
-
-        $pdf->Cell( 15, 5, 'Cant', 0, 0, 'L', true );
-        $pdf->Cell( 90, 5, utf8_decode( 'Descripción ' ), 0, 0, 'L', true );
-        $pdf->Cell( 8, 5, 'Iva', 0, 0, 'L', true );
-        $pdf->Cell( 35, 5, 'P. Unitario', 0, 0, 'L', true );
-        $pdf->Cell( 38, 5, 'P. Total', 0, 1, 'L', true );
-
-        $pdf->SetLineWidth( 1 );
-
-        $pdf->SetDrawColor( 61, 174, 273, 1 );
-
-        $pdf->setTextColor( 0, 0, 0 );
-        $pdf->Line( 15, 118, 200, 118 );
-
-        $pdf->Ln(1);
-
-        $descuentos = 0.00;
-        $Total = 0;
-        $sub_total  = 0;
-        $totalPagar = 0;
-        $cambio = 0;
-        $pagado = 0;
-        //fondo
-        $pdf->setFillColor( 240, 240, 240 );
-        $pdf->SetTextColor( 40, 40, 40 );
-        $pdf->SetDrawColor( 255, 255, 255 );
-        $pdf->SetFont( 'Arial', '', 12 );
-        foreach ( $productos['registro'] as $row ) {
-
-            $Total =    $Total + ($row->precio * $row->cantidad);
-            $sub_total = $sub_total + $row->sub_total; 
-            $descuentos =  ($sub_total * $row->descuento) / 100;  
-            $pagado =  $row->pagado ;  
-            $cambio =  $row->cambio ;      
-            $pdf->Cell( 15, 5, $row->cantidad, 1, 0, 'L', 1 );
-            $pdf->Cell( 90, 5, utf8_decode( $row->descripcion), 1, 0, 'L', 1 );
-            $pdf->Cell( 8, 5,  $row->iva , 1, 0, 'L', 1 );
-            $pdf->Cell( 35, 5, '$'.number_format( $row->precio ), 1, 0, 'L', 1 );
-            $pdf->Cell( 38, 5, '$'.number_format( $row->sub_total), 1, 1, 'L', 1 );
-           
-        }
-
-        //descuento
-         $totalPagar =  (($sub_total -  $Total) +  $Total) -  $descuentos;  
-        //   $totalPagar = $totalC - $total;
-
-       
-        // $totalApagar = $sub_total - $descuento->total;
-        $pdf->Ln();
-
-        $pdf->setFillColor( 79, 78, 77 );
+        $pdf->SetY( 8 );
+        $pdf->SetFont( 'Arial', 'B', 19 );
         $pdf->SetTextColor( 255, 255, 255 );
+        $pdf->Cell( 0, 8, utf8_decode( 'FACTURA DE VENTA' ), 0, 1, 'C' );
 
-        $pdf->SetFont( 'Arial', '', 12 );
+        $pdf->SetFont( 'Arial', 'B', 11 );
+        $pdf->Cell( 0, 6, utf8_decode( $empresa[0]->nombre ), 0, 1, 'C' );
 
-        $pdf->Cell( 140, 5, 'Sub Total:', 0, 0, 'R', 1 );
-        $pdf->Cell( 45, 5, '$'.number_format(  $Total ), 0, 1, 'R', 1 );
+        $pdf->SetFont( 'Arial', '', 9.5 );
+        $pdf->Cell( 0, 5, utf8_decode( $empresa[0]->ciudad ), 0, 1, 'C' );
 
-        $pdf->Cell( 140, 5, 'IVA%:', 0, 0, 'R', 1 );
-        $pdf->Cell( 45, 5, '$'.number_format($sub_total -  $Total), 0, 1, 'R', 1 );
+        // Extraer metadatos de la venta
+        $fecha = '';
+        $nombreCliente = '';
+        $estado = 1;
+        $pagado = 0;
+        $cambio = 0;
+        foreach ( $productos['registro'] as $row ) {
+            $fecha = $row->fecha;
+            $nombreCliente = $row->nombre;
+            $estado = $row->estado;
+            $pagado = (float) $row->pagado;
+            $cambio = (float) $row->cambio;
+        }
 
-        $pdf->Cell( 140, 5, 'Descuento Total:', 0, 0, 'R', 1 );
-        $pdf->Cell( 45, 5, '$'.number_format( $descuentos), 0, 1, 'R', 1 );
+        $pdf->SetY( 42 );
+        $pdf->SetTextColor( 30, 30, 30 );
 
-        $pdf->SetFont( 'Arial', 'B', 15 );
-        $pdf->Cell( 140, 5, 'Total a Pagar:', 0, 0, 'R', 1 );
-        $pdf->Cell( 45, 5, '$'.number_format( $totalPagar ), 0, 1, 'R', 1 );
-        
-        $pdf->SetFont( 'Arial', 'B', 12 );
-        $pdf->Cell( 30, 5, 'Valor pagado:', 0, 0, 'L', 1 );
-        $pdf->Cell( 40, 5, '$'.number_format( $pagado ), 0, 1, 'L', 1 );
+        // Dos columnas: Datos de Empresa (izq) y Datos de Factura (der)
+        $yTop = $pdf->GetY();
 
-        $pdf->Cell( 30, 5, 'Cambio:', 0, 0, 'L', 1 );
-        $pdf->Cell( 40, 5, '$'.number_format( $cambio ), 0, 1, 'L', 1 );
+        // Caja izquierda: Empresa
+        $pdf->SetFillColor( 248, 249, 250 );
+        $pdf->SetDrawColor( 220, 224, 228 );
+        $pdf->Rect( 15, $yTop, 92, 34, 'DF' );
 
+        $pdf->SetXY( 18, $yTop + 2 );
+        $pdf->SetFont( 'Arial', 'B', 10 );
+        $pdf->SetTextColor( 12, 118, 88 );
+        $pdf->Cell( 86, 5, utf8_decode( 'DATOS DE LA EMPRESA' ), 0, 1, 'L' );
+        $pdf->SetTextColor( 40, 40, 40 );
+
+        $empRows = array(
+            array('NIT:', $empresa[0]->nit . '  |  Reg: ' . $empresa[0]->regimen),
+            array('Resolución:', $empresa[0]->resolucion),
+            array('Teléfono:', $empresa[0]->telefono),
+            array('Dirección:', $empresa[0]->direccion)
+        );
+        foreach ($empRows as $er) {
+            $pdf->SetX( 18 );
+            $pdf->SetFont( 'Arial', 'B', 8.5 );
+            $pdf->Cell( 21, 5.5, utf8_decode($er[0]), 0, 0, 'L' );
+            $pdf->SetFont( 'Arial', '', 8.5 );
+            $pdf->Cell( 65, 5.5, utf8_decode($er[1]), 0, 1, 'L' );
+        }
+
+        // Caja derecha: Venta
+        $pdf->SetFillColor( 248, 249, 250 );
+        $pdf->Rect( 111, $yTop, 90, 34, 'DF' );
+
+        $pdf->SetXY( 114, $yTop + 2 );
+        $pdf->SetFont( 'Arial', 'B', 10 );
+        $pdf->SetTextColor( 12, 118, 88 );
+        $pdf->Cell( 84, 5, utf8_decode( 'DETALLE DE FACTURA #' . $id_venta ), 0, 1, 'L' );
+        $pdf->SetTextColor( 40, 40, 40 );
+
+        $estadoTxt = ($estado == 0) ? 'Anulado' : 'Completado';
+        $ventaRows = array(
+            array('Fecha:', date('d/m/Y H:i', strtotime($fecha))),
+            array('Cajero:', $usuario[0]->nombre),
+            array('Cliente:', $nombreCliente),
+            array('Estado:', $estadoTxt)
+        );
+        foreach ($ventaRows as $vr) {
+            $pdf->SetX( 114 );
+            $pdf->SetFont( 'Arial', 'B', 8.5 );
+            $pdf->Cell( 18, 5.5, utf8_decode($vr[0]), 0, 0, 'L' );
+            $pdf->SetFont( 'Arial', '', 8.5 );
+            $pdf->Cell( 66, 5.5, utf8_decode($vr[1]), 0, 1, 'L' );
+        }
+
+        $pdf->SetY( $yTop + 40 );
+
+        // Tabla de productos (ancho total: 186mm)
+        // Cant(14) + Desc(76) + IVA(16) + Desc%(16) + Unit(32) + Total(32) = 186mm
+        $pdf->SetFillColor( 12, 118, 88 );
+        $pdf->SetTextColor( 255, 255, 255 );
+        $pdf->SetDrawColor( 12, 118, 88 );
+        $pdf->SetFont( 'Arial', 'B', 9 );
+
+        $pdf->Cell( 14, 7.5, 'Cant', 1, 0, 'C', true );
+        $pdf->Cell( 76, 7.5, utf8_decode('Descripción'), 1, 0, 'L', true );
+        $pdf->Cell( 16, 7.5, 'IVA', 1, 0, 'C', true );
+        $pdf->Cell( 16, 7.5, 'Desc.', 1, 0, 'C', true );
+        $pdf->Cell( 32, 7.5, 'P. Unitario', 1, 0, 'R', true );
+        $pdf->Cell( 32, 7.5, 'Subtotal', 1, 1, 'R', true );
+
+        $Total = 0;
+        $totalIva = 0;
+        $descuentos = 0;
+        $zebra = false;
+
+        $pdf->SetFont( 'Arial', '', 9 );
+        $pdf->SetTextColor( 35, 35, 35 );
+        $pdf->SetDrawColor( 220, 224, 228 );
+
+        foreach ( $productos['registro'] as $row ) {
+            $lineaBase = (float) $row->precio * (float) $row->cantidad;
+            $lineaIva = ($lineaBase * (float) $row->iva) / 100;
+            $lineaConIva = $lineaBase + $lineaIva;
+            $lineaDesc = ($lineaConIva * (float) $row->descuento) / 100;
+            $lineaTotal = $lineaConIva - $lineaDesc;
+
+            $Total += $lineaBase;
+            $totalIva += $lineaIva;
+            $descuentos += $lineaDesc;
+
+            $fill = $zebra;
+            $zebra = !$zebra;
+            $pdf->SetFillColor( 242, 249, 246 );
+
+            $xStart = $pdf->GetX();
+            $yStart = $pdf->GetY();
+
+            // Medir altura de descripción
+            $pdf->SetXY( $xStart + 14, $yStart );
+            $pdf->MultiCell( 76, 6, utf8_decode( $row->descripcion ), 1, 'L', $fill );
+            $rowH = max( 6, $pdf->GetY() - $yStart );
+
+            $pdf->SetXY( $xStart, $yStart );
+            $pdf->Cell( 14, $rowH, $row->cantidad, 1, 0, 'C', $fill );
+            $pdf->SetXY( $xStart + 90, $yStart );
+            $pdf->Cell( 16, $rowH, $row->iva . '%', 1, 0, 'C', $fill );
+            $pdf->Cell( 16, $rowH, ((float)$row->descuento > 0 ? $row->descuento . '%' : '-'), 1, 0, 'C', $fill );
+            $pdf->Cell( 32, $rowH, '$' . number_format( $row->precio, 0 ), 1, 0, 'R', $fill );
+            $pdf->Cell( 32, $rowH, '$' . number_format( $lineaTotal, 0 ), 1, 1, 'R', $fill );
+            $pdf->SetY( $yStart + $rowH );
+        }
+
+        $totalPagar = ($Total + $totalIva) - $descuentos;
+        $pdf->Ln( 6 );
+
+        // Resumen alineado a la derecha
+        $pdf->SetX( 121 );
+        $pdf->SetFont( 'Arial', '', 9.5 );
+        $pdf->SetFillColor( 248, 249, 250 );
+        $pdf->Cell( 42, 6.5, 'Sub Total:', 1, 0, 'R', true );
+        $pdf->Cell( 38, 6.5, '$' . number_format( $Total, 0 ), 1, 1, 'R', true );
+
+        $pdf->SetX( 121 );
+        $pdf->Cell( 42, 6.5, 'IVA:', 1, 0, 'R', true );
+        $pdf->Cell( 38, 6.5, '$' . number_format( $totalIva, 0 ), 1, 1, 'R', true );
+
+        $pdf->SetX( 121 );
+        $pdf->Cell( 42, 6.5, 'Descuento Total:', 1, 0, 'R', true );
+        $pdf->Cell( 38, 6.5, '-$' . number_format( $descuentos, 0 ), 1, 1, 'R', true );
+
+        $pdf->SetX( 121 );
+        $pdf->SetFont( 'Arial', 'B', 11.5 );
+        $pdf->SetFillColor( 12, 118, 88 );
+        $pdf->SetTextColor( 255, 255, 255 );
+        $pdf->Cell( 42, 8.5, 'TOTAL A PAGAR:', 1, 0, 'R', true );
+        $pdf->Cell( 38, 8.5, '$' . number_format( $totalPagar, 0 ), 1, 1, 'R', true );
+
+        $pdf->SetTextColor( 35, 35, 35 );
+        $pdf->SetFont( 'Arial', 'B', 9.5 );
+        $pdf->SetX( 121 );
+        $pdf->SetFillColor( 236, 253, 245 );
+        $pdf->Cell( 42, 6.5, 'Pagado:', 1, 0, 'R', true );
+        $pdf->Cell( 38, 6.5, '$' . number_format( $pagado, 0 ), 1, 1, 'R', true );
+
+        $pdf->SetX( 121 );
+        $pdf->SetFillColor( 254, 242, 242 );
+        $pdf->Cell( 42, 6.5, 'Cambio:', 1, 0, 'R', true );
+        $pdf->Cell( 38, 6.5, '$' . number_format( $cambio, 0 ), 1, 1, 'R', true );
+
+        // Pie de página
+        $pdf->Ln( 12 );
+        $pdf->SetFont( 'Arial', 'B', 11 );
+        $pdf->SetTextColor( 12, 118, 88 );
+        $pdf->Cell( 0, 6, utf8_decode( '¡Gracias por su compra!' ), 0, 1, 'C' );
+
+        if (!empty($empresa[0]->mensaje)) {
+            $pdf->SetFont( 'Arial', 'I', 9.5 );
+            $pdf->SetTextColor( 90, 90, 90 );
+            $pdf->MultiCell( 0, 5, utf8_decode( $empresa[0]->mensaje ), 0, 'C' );
+        }
+        $pdf->Ln( 2 );
+        $pdf->SetFont( 'Arial', '', 8 );
+        $pdf->SetTextColor( 140, 140, 140 );
+        $pdf->Cell( 0, 4, utf8_decode( 'Documento soporte de venta sin valor fiscal' ), 0, 1, 'C' );
+
+        if ($logoInfo && !empty($logoInfo['temp']) && file_exists($logoInfo['path'])) {
+            @unlink($logoInfo['path']);
+        }
         $pdf->Output();
     }
 
     public function generarPDF80mm($id_venta) {
-        // Traer datos de la empresa
         $empresa = $this->VentasModel->getEmpresa();
-    
         $id_usuario = $_SESSION['id_usuario'];
-    
         $usuario = $this->VentasModel->getUsuario($id_usuario);
-        // Descuento
-        $descuento = $this->VentasModel->getDescuento($id_venta);
-        // Traer datos de la compra
         $productos = $this->VentasModel->getVenta($id_venta);
-    
+
         require_once(APPPATH . 'libraries/fpdf/fpdf.php');
-    
-        // Crea una instancia de FPDF con el tamaño personalizado 3
-        $pdf = new FPDF('P', 'mm', array(80, 210), true);
-    
-        // Configurar los márgenes
-        $pdf->SetMargins(5, 5, 5);
-    
-        $pdf->AddPage('PORTRAIT', array(80, 210));
-        $pdf->setFillColor(77, 182, 172);
-        $pdf->Rect(0, 0, 80, 20, 'F');
-        $pdf->Ln(5);
-        $pdf->setTitle( 'Reporte de Venta' );
 
-        $pdf->Image( base_url().'assets/img/logo.png', 33, 23, 10, 10, 'png' );
-    
-        $pdf->SetFont('Arial', 'B', 9);
-        $pdf->Cell(0, 5, 'Factura de Venta', 0, 1, 'C');
-        
-        foreach ($productos['registro'] as $row){ 
-    
+        // Altura dinámica aproximada para que no sobre ni falte espacio
+        $numItems = isset($productos['count']) ? (int) $productos['count'] : count($productos['registro']);
+        $pageHeight = max(175, 130 + ($numItems * 12));
+
+        $pdf = new FPDF('P', 'mm', array(80, $pageHeight), true);
+        $pdf->SetMargins(4, 4, 4);
+        $pdf->SetAutoPageBreak(true, 8);
+        $pdf->AddPage();
+        $pdf->SetTitle('Ticket de Venta #' . $id_venta);
+
+        // 1. Banda superior
+        $pdf->SetFillColor(12, 118, 88);
+        $pdf->Rect(0, 0, 80, 16, 'F');
+        $pdf->SetY(3.5);
+        $pdf->SetFont('Arial', 'B', 10.5);
+        $pdf->SetTextColor(255, 255, 255);
+        $pdf->Cell(0, 4.5, utf8_decode('FACTURA DE VENTA'), 0, 1, 'C');
+        $pdf->SetFont('Arial', '', 7.5);
+        $pdf->Cell(0, 4, utf8_decode($empresa[0]->ciudad), 0, 1, 'C');
+
+        // 2. Logo centrado
+        $pdf->SetY(18);
+        $logoInfo = $this->_resolverLogoPdf($empresa);
+        if ($logoInfo) {
+            $pdf->Image($logoInfo['path'], 32, 18.5, 16, 16, $logoInfo['type']);
+            $pdf->SetY(36);
+        }
+
+        // Extraer metadatos
+        $fecha = '';
+        $nombreCliente = '';
+        $estado = 1;
+        $pagado = 0;
+        $cambio = 0;
+        foreach ($productos['registro'] as $row) {
             $fecha = $row->fecha;
-            $nombre = $row->nombre;
+            $nombreCliente = $row->nombre;
             $estado = $row->estado;
-       
+            $pagado = (float) $row->pagado;
+            $cambio = (float) $row->cambio;
         }
-        // $formattedFecha = date('Ymd_dmY', strtotime($fecha));
-        
-        $pdf->Cell(0, 5, $empresa[0]->ciudad, 0, 1, 'C');
-        $pdf->Ln(15);
-    
+
+        // 3. Datos de la empresa centrados
+        $pdf->SetTextColor(25, 25, 25);
+        $pdf->SetFont('Arial', 'B', 9.5);
+        $pdf->Cell(0, 4.5, utf8_decode($empresa[0]->nombre), 0, 1, 'C');
+        $pdf->SetFont('Arial', '', 7);
+        $pdf->Cell(0, 3.5, utf8_decode('NIT: ' . $empresa[0]->nit . ' | Régimen: ' . $empresa[0]->regimen), 0, 1, 'C');
+        if (!empty($empresa[0]->resolucion) && $empresa[0]->resolucion !== '0') {
+            $pdf->Cell(0, 3.5, utf8_decode('Resolución: ' . $empresa[0]->resolucion), 0, 1, 'C');
+        }
+        $pdf->Cell(0, 3.5, utf8_decode('Tel: ' . $empresa[0]->telefono . ' | ' . $empresa[0]->direccion), 0, 1, 'C');
+
+        // Separador
+        $pdf->Ln(1.5);
+        $pdf->SetDrawColor(12, 118, 88);
+        $pdf->SetLineWidth(0.35);
+        $pdf->Line(4, $pdf->GetY(), 76, $pdf->GetY());
+        $pdf->Ln(2);
+
+        // 4. Datos de la venta (compacto y limpio)
+        $meta = array(
+            array('Factura #:', $id_venta),
+            array('Fecha:', date('d/m/Y H:i', strtotime($fecha))),
+            array('Cajero:', $usuario[0]->nombre),
+            array('Cliente:', $nombreCliente),
+            array('Estado:', ($estado == 0) ? 'Anulado' : 'Completado')
+        );
+        foreach ($meta as $m) {
+            $pdf->SetFont('Arial', 'B', 7.5);
+            $pdf->Cell(18, 4, utf8_decode($m[0]), 0, 0, 'L');
+            $pdf->SetFont('Arial', '', 7.5);
+            $pdf->Cell(54, 4, utf8_decode($m[1]), 0, 1, 'L');
+        }
+
+        // 5. Tabla de productos (ancho útil = 72mm: 7 + 31 + 7 + 13 + 14 = 72mm)
+        $pdf->Ln(2);
+        $pdf->SetFillColor(12, 118, 88);
+        $pdf->SetTextColor(255, 255, 255);
+        $pdf->SetDrawColor(12, 118, 88);
+        $pdf->SetLineWidth(0.2);
+        $pdf->SetFont('Arial', 'B', 7);
+
+        $pdf->Cell(7, 5.5, 'Cant', 1, 0, 'C', true);
+        $pdf->Cell(31, 5.5, utf8_decode('Descripción'), 1, 0, 'L', true);
+        $pdf->Cell(7, 5.5, 'IVA', 1, 0, 'C', true);
+        $pdf->Cell(13, 5.5, 'Unit.', 1, 0, 'R', true);
+        $pdf->Cell(14, 5.5, 'Total', 1, 1, 'R', true);
+
+        $Total = 0;
+        $totalIva = 0;
+        $descuentos = 0;
+        $zebra = false;
+
+        $pdf->SetFont('Arial', '', 6.8);
+        $pdf->SetTextColor(30, 30, 30);
+        $pdf->SetDrawColor(215, 220, 225);
+
+        foreach ($productos['registro'] as $row) {
+            $lineaBase = (float) $row->precio * (float) $row->cantidad;
+            $lineaIva = ($lineaBase * (float) $row->iva) / 100;
+            $lineaConIva = $lineaBase + $lineaIva;
+            $lineaDesc = ($lineaConIva * (float) $row->descuento) / 100;
+            $lineaTotal = $lineaConIva - $lineaDesc;
+
+            $Total += $lineaBase;
+            $totalIva += $lineaIva;
+            $descuentos += $lineaDesc;
+
+            $fill = $zebra;
+            $zebra = !$zebra;
+            $pdf->SetFillColor(242, 249, 246);
+
+            $xStart = 4;
+            $yStart = $pdf->GetY();
+
+            // MultiCell para descripción sin cortes ni solapamientos
+            $pdf->SetXY($xStart + 7, $yStart);
+            $pdf->MultiCell(31, 4.2, utf8_decode($row->descripcion), 1, 'L', $fill);
+            $rowH = max(4.5, $pdf->GetY() - $yStart);
+
+            $pdf->SetXY($xStart, $yStart);
+            $pdf->Cell(7, $rowH, $row->cantidad, 1, 0, 'C', $fill);
+            $pdf->SetXY($xStart + 38, $yStart);
+            $pdf->Cell(7, $rowH, $row->iva . '%', 1, 0, 'C', $fill);
+            $pdf->Cell(13, $rowH, '$' . number_format($row->precio, 0), 1, 0, 'R', $fill);
+            $pdf->Cell(14, $rowH, '$' . number_format($lineaTotal, 0), 1, 1, 'R', $fill);
+            $pdf->SetY($yStart + $rowH);
+        }
+
+        $totalPagar = ($Total + $totalIva) - $descuentos;
+
+        // 6. Bloque de totales alineado exactamente a los 72mm del ticket
+        $pdf->Ln(3);
+        $pdf->SetDrawColor(215, 220, 225);
+        $pdf->SetFont('Arial', '', 7.5);
+        $pdf->SetFillColor(248, 249, 250);
+        $pdf->SetTextColor(35, 35, 35);
+
+        $pdf->Cell(42, 4.8, 'Sub Total:', 1, 0, 'R', true);
+        $pdf->Cell(30, 4.8, '$' . number_format($Total, 0), 1, 1, 'R', true);
+
+        $pdf->Cell(42, 4.8, 'IVA:', 1, 0, 'R', true);
+        $pdf->Cell(30, 4.8, '$' . number_format($totalIva, 0), 1, 1, 'R', true);
+
+        if ($descuentos > 0) {
+            $pdf->Cell(42, 4.8, 'Descuento Total:', 1, 0, 'R', true);
+            $pdf->Cell(30, 4.8, '-$' . number_format($descuentos, 0), 1, 1, 'R', true);
+        }
+
+        $pdf->SetFont('Arial', 'B', 9.5);
+        $pdf->SetFillColor(12, 118, 88);
+        $pdf->SetTextColor(255, 255, 255);
+        $pdf->Cell(42, 6.5, 'TOTAL A PAGAR:', 1, 0, 'R', true);
+        $pdf->Cell(30, 6.5, '$' . number_format($totalPagar, 0), 1, 1, 'R', true);
+
+        $pdf->SetTextColor(35, 35, 35);
+        $pdf->SetFont('Arial', 'B', 7.5);
+        $pdf->SetFillColor(236, 253, 245);
+        $pdf->Cell(42, 4.8, 'Pagado:', 1, 0, 'R', true);
+        $pdf->Cell(30, 4.8, '$' . number_format($pagado, 0), 1, 1, 'R', true);
+
+        $pdf->SetFillColor(254, 242, 242);
+        $pdf->Cell(42, 4.8, 'Cambio:', 1, 0, 'R', true);
+        $pdf->Cell(30, 4.8, '$' . number_format($cambio, 0), 1, 1, 'R', true);
+
+        $pdf->SetFillColor(248, 249, 250);
+        $pdf->SetFont('Arial', '', 7.2);
+        $pdf->Cell(42, 4.5, 'Cantidad de productos:', 1, 0, 'R', true);
+        $pdf->Cell(30, 4.5, $productos['count'], 1, 1, 'R', true);
+
+        // 7. Pie de ticket
+        $pdf->Ln(4);
         $pdf->SetFont('Arial', 'B', 8);
-        $pdf->Cell(26, 5, 'Fecha de venta:', 0, 0, 'L');
-        $pdf->SetFont('Arial', '', 8);
-        $pdf->Cell(20, 5, $fecha, 0, 1, 'L');
-    
-        // Resto del código...
-        $pdf->SetFont( 'Arial', 'B', 8 );
-        $pdf->Cell( 26, 5, 'Empresa: ', 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 8 );
-        $pdf->Cell( 20, 5, $empresa[0]->nombre, 0, 1, 'L' );
+        $pdf->SetTextColor(12, 118, 88);
+        $pdf->Cell(0, 4.5, utf8_decode('¡Gracias por su compra!'), 0, 1, 'C');
 
-        $pdf->SetFont( 'Arial', 'B', 8 );
-        $pdf->Cell( 26, 5, 'Nit: ', 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 8 );
-        $pdf->Cell( 20, 5, $empresa[0]->nit, 0, 1, 'L' );
-
-        $pdf->SetFont( 'Arial', 'B', 8 );
-        $pdf->Cell( 26, 5, utf8_decode( 'Regimen: ' ), 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 8 );
-        $pdf->Cell( 20, 5, utf8_decode($empresa[0]->regimen), 0, 1, 'L' );
-
-        $pdf->SetFont( 'Arial', 'B', 8 );
-        $pdf->Cell( 26, 5, 'Resolucion: ' , 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 8 );
-        $pdf->Cell( 20, 5,  $empresa[0]->resolucion, 0, 1, 'L' );
-
-        $pdf->SetFont( 'Arial', 'B', 8 );
-        $pdf->Cell( 26, 5, utf8_decode( 'Teléfono: ' ), 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 8 );
-        $pdf->Cell( 20, 5, $empresa[0]->telefono, 0, 1, 'L' );
-
-        $pdf->SetFont( 'Arial', 'B', 8 );
-        $pdf->Cell( 26, 5, utf8_decode( 'Dirección: '  ), 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 8 );
-        $pdf->Cell( 20, 5, utf8_decode( $empresa[0]->direccion), 0, 1, 'L' );
-
-        $pdf->SetFont( 'Arial', 'B', 8 );
-        $pdf->Cell( 26, 5, 'Cajero: ', 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 8 );
-        $pdf->Cell( 20, 5, utf8_decode( $usuario[0]->nombre), 0, 1, 'L' );
-
-        $pdf->SetFont( 'Arial', 'B', 8 );
-        $pdf->Cell( 26, 5, 'Cliente: ', 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 8 );
-        $pdf->Cell( 20, 5, utf8_decode( $nombre ), 0, 1, 'L' );
-
-        $pdf->SetFont( 'Arial', 'B', 8 );
-        $pdf->Cell( 26, 5, 'Factura #: ', 0, 0, 'L' );
-        $pdf->SetFont( 'Arial', '', 8 );
-        $pdf->Cell( 20, 5, $id_venta, 0, 1, 'L' );
-
-
-        $pdf->SetFont( 'Arial', 'B', 8 );
-
-        $pdf->Cell( 26, 5, 'Estado de la venta:', 0, 0, 'l' );
-        $pdf->SetFont( 'Arial', '', 8 );
-        if ( $estado == 0 ) {
-            $pdf->Cell( 15, 5, 'Anulado', 0, 1, 'R' );
-
-        } else {
-            $pdf->Cell( 20, 5, 'Completado', 0, 1, 'R' );
-
+        if (!empty($empresa[0]->mensaje)) {
+            $pdf->SetFont('Arial', 'I', 6.8);
+            $pdf->SetTextColor(90, 90, 90);
+            $pdf->MultiCell(0, 3.8, utf8_decode($empresa[0]->mensaje), 0, 'C');
         }
-        $pdf->SetFont( 'Arial', '', 8 );
-        $pdf->MultiCell( 0, 5, utf8_decode( $empresa[0]->mensaje ), 0, 1, 'J' );
+        $pdf->Ln(1);
+        $pdf->SetFont('Arial', '', 6.5);
+        $pdf->SetTextColor(140, 140, 140);
+        $pdf->Cell(0, 3.5, utf8_decode('Válido sin valor fiscal'), 0, 1, 'C');
 
-        $pdf->Ln(5);
-
-        $pdf->setTextColor( 40, 40, 40 );
-        $pdf->setFillColor( 255, 255, 255 );
-        $pdf->SetDrawColor( 88, 88, 88 );
-
-
-         // Encabezados de las columnas
-         $pdf->SetFont('Arial', 'B', 8);
-         $pdf->Cell(8, 5, 'Cant', 1, 0, 'L', true);
-         $pdf->Cell(20, 5, utf8_decode('Descripción'), 1, 0, 'L', true);
-         $pdf->Cell(8, 5, 'Iva', 1, 0, 'L', true);
-         $pdf->Cell(18, 5, 'P. Unitario', 1, 0, 'L', true);
-         $pdf->Cell(16, 5, 'P. Total', 1, 1, 'L', true);
-         
-         $pdf->SetLineWidth(1);
-         $pdf->SetDrawColor(61, 174, 273, 1);
-         $pdf->SetTextColor(0, 0, 0);
-         $pdf->Ln(1);
-         
-         $descuentos = 0.00;
-         $Total = 0;
-         $sub_total = 0;
-         $totalPagar = 0;
-         $cambio = 0;
-         $pagado = 0;
-        //  $pdf->SetFillColor(240, 240, 240);
-         $pdf->SetTextColor(40, 40, 40);
-         $pdf->SetDrawColor(255, 255, 255);
-         $pdf->SetFont('Arial', '', 8);
-         
-   
-        foreach ( $productos['registro'] as $row ) {
-            $Total =    $Total + ($row->precio * $row->cantidad);
-            $sub_total = $sub_total + $row->sub_total; 
-            $descuentos =  ($sub_total * $row->descuento) / 100;  
-            $pagado =  $row->pagado ;  
-            $cambio =  $row->cambio ;      
-            $pdf->Cell( 8, 5, $row->cantidad, 1, 0, 'L', 1 );
-            $pdf->Cell( 20, 5, utf8_decode( $row->descripcion ), 1, 0, 'L', 1 );
-            $pdf->Cell( 8, 5,  $row->iva , 1, 0, 'L', 1 );
-            $pdf->Cell( 18, 5, '$'.number_format( $row->precio ), 1, 0, 'L', 1 );
-            $pdf->Cell( 18, 5, '$'.number_format( $row->sub_total), 1, 1, 'L', 1 );
-           
+        if ($logoInfo && !empty($logoInfo['temp']) && file_exists($logoInfo['path'])) {
+            @unlink($logoInfo['path']);
         }
-                //descuento
-         $totalPagar =  (($sub_total -  $Total) +  $Total) -  $descuentos;  
-
-        $pdf->Ln();
-
-        $pdf->setFillColor( 99, 108, 97 );
-        $pdf->SetTextColor( 255, 255, 255 );
-
-        $pdf->SetFont( 'Arial', '', 8 );
-
-        $pdf->Cell( 35, 5, 'Sub Total:', 0, 0, 'R', 1 );
-        $pdf->Cell( 30, 5, '$'.number_format(  $Total ), 0, 1, 'R', 1 );
-
-        $pdf->Cell( 35, 5, 'IVA%:', 0, 0, 'R', 1 );
-        $pdf->Cell( 30, 5, '$'.number_format($sub_total -  $Total), 0, 1, 'R', 1 );
-
-        $pdf->Cell( 35, 5, 'Descuento Total:', 0, 0, 'R', 1 );
-        $pdf->Cell( 30, 5, '$'.number_format( $descuentos), 0, 1, 'R', 1 );
-
-        $pdf->SetFont( 'Arial', 'B', 10 );
-        $pdf->Cell( 35, 5, 'Total a Pagar:', 0, 0, 'R', 1 );
-        $pdf->Cell( 30, 5, '$'.number_format( $totalPagar ), 0, 1, 'R', 1 );
-        
-        $pdf->SetFont( 'Arial', 'B', 8 );
-        $pdf->Cell( 35, 5, 'Pagado:', 0, 0, 'R', 1 );
-        $pdf->Cell( 30, 5, '$'.number_format( $pagado ), 0, 1, 'R', 1 );
-
-        $pdf->Cell( 35, 5, 'Cambio:', 0, 0, 'R', 1 );
-        $pdf->Cell( 30, 5, '$'.number_format( $cambio ), 0, 1, 'R', 1 );
-    
-        $pdf->Cell( 35, 5, 'Cantidad de productos:', 0, 0, 'R', 1 );
-        $pdf->Cell( 30, 5,  $productos['count'], 0, 1, 'R', 1 );
-    
         $pdf->Output();
     }
 
