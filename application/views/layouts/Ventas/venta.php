@@ -54,8 +54,8 @@
                     <div class="col-md-2">
                         <div class="form-group">
                             <label for="cantidad">Cantidad</label>
-                            <input type="number" name="cantidad" id="cantidad" class="form-control "
-                                placeholder="Cantidad" onkeyup="calcularPrecioVenta(event)" aria-describedby="helpId"
+                            <input type="number" min="1" name="cantidad" id="cantidad" class="form-control "
+                                placeholder="Cantidad" oninput="calcularPrecioVenta(event)" onkeyup="calcularPrecioVenta(event)" aria-describedby="helpId"
                                 disabled>
                         </div>
                     </div>
