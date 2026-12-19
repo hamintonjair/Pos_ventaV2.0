@@ -22,13 +22,22 @@ class Ventas extends CI_Controller {
 
         $id_user = $_SESSION['id_usuario'];
         $verificar = $this->DashboardModel->verificarPermisos( $id_user, 'nueva_venta' );
+        $caja_abierta = $this->VentasModel->verificarCaja( $id_user );
+
         if ( !empty( $verificar ) || $id_user == 1 ) {
-                 $data['productos'] = $this->VentasModel->getProducto();  
-                 $this->load->view('layouts/Templates/header_admin');
-                 $this->load->view('layouts/Templates/nav_admin');
-                 $this->load->view('layouts/Templates/body');
-                 $this->load->view('layouts/Ventas/venta', $data);
-                 $this->load->view('layouts/Templates/footer_admin');  
+            if ( empty( $caja_abierta ) ) {
+                $this->load->view('layouts/Templates/header_admin');
+                $this->load->view('layouts/Templates/nav_admin');
+                $this->load->view('layouts/Ventas/modal_caja_cerrada');
+                $this->load->view('layouts/Templates/footer_admin');
+            } else {
+                $data['productos'] = $this->VentasModel->getProducto();  
+                $this->load->view('layouts/Templates/header_admin');
+                $this->load->view('layouts/Templates/nav_admin');
+                $this->load->view('layouts/Templates/body');
+                $this->load->view('layouts/Ventas/venta', $data);
+                $this->load->view('layouts/Templates/footer_admin');  
+            }
         } else {
             echo '<script>window.location.href="/Errors/permisos"</script>';	
         }
