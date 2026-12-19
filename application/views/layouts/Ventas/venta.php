@@ -124,8 +124,8 @@
                 <div class="form-group">
                     <label for="cedula"><i class="fas fa-users"></i>Buscar Cliente </label>
                     <input type="text" name="cedula" id="cedula" class="form-control valid validNumber"
-                        aria-describedby="helpId" placeholder="Cédula
-                    " onkeyup="buscarCliente(event)">
+                        aria-describedby="helpId" placeholder="Cédula"
+                        oninput="buscarCliente(event)" onkeyup="buscarCliente(event)">
                     <input type="hidden" name="ID" id="ID" aria-describedby="helpId">
                 </div>
             </div>
