@@ -176,7 +176,13 @@ function agregarProductoVenta() {
         if (this.readyState == 4) {
             enviandoProductoVenta = false;
             if (this.status == 200) {
-                const resp = JSON.parse(this.responseText);
+                let resp;
+                try {
+                    resp = JSON.parse(this.responseText);
+                } catch (err) {
+                    window.location.href = base_url;
+                    return;
+                }
 
                 if (resp.modificado == true) {
                     Swal.fire({

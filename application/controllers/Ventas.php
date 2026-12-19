@@ -89,6 +89,10 @@ class Ventas extends CI_Controller {
 
         $id = $this->input->post('id');
         $datos = $this->VentasModel->getProductos( $id );
+        if ( empty( $datos ) ) {
+            echo json_encode( array( 'error' => false, 'post' => 'Producto no encontrado.' ), JSON_UNESCAPED_UNICODE );
+            die();
+        }
         $id_producto = $datos[0]->id;
         $id_usuario = $_SESSION['id_usuario'];
         $precio = $datos[0]->precio_venta;
