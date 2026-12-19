@@ -19,15 +19,33 @@
     display: none;
 }
 
+.modal-header,
 .headerRegister,
 .header-primary {
-    background: #3975b9;
-    color: #FFF;
+    background: #10612e !important;
+    color: #FFF !important;
+    border-bottom: 1px solid #0c4b23;
 }
 
 .headerUpdate {
-    background: #009688;
-    color: #FFF;
+    background: #0c4b23 !important;
+    color: #FFF !important;
+    border-bottom: 1px solid #08381a;
+}
+
+.modal-header .modal-title {
+    color: #FFF !important;
+}
+
+.modal-header .close {
+    color: #FFF !important;
+    opacity: 0.9;
+    text-shadow: none;
+}
+
+.modal-header .close:hover {
+    color: #FFF !important;
+    opacity: 1;
 }
 
 .textcenter {
