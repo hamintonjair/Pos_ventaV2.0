@@ -170,7 +170,10 @@
                         <div class='form-group'>
                             <label for='efectivos'>Efectivo</label>
                             <input type='text' name='efectivos' id='efectivos' class='form-control valid validNumber'
-                                placeholder='Pagar' onkeyup="efectivo(event)" aria-describedby='helpId'>
+                                placeholder='Pagar' oninput="efectivo(event)" onkeyup="efectivo(event)" aria-describedby='helpEfectivo'>
+                            <small id='helpEfectivo' class='form-text text-info font-weight-bold d-none'>
+                                <i class='fas fa-keyboard'></i> Presione Enter para calcular el cambio
+                            </small>
                         </div>
                         <div class='form-group'>
                             <label for='devolver'>Cambio</label>

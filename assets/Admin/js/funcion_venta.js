@@ -424,10 +424,21 @@ let cambio = 0;
 
 //pago efectivo
 function efectivo(e) {
-    e.preventDefault();
+    if (e && e.which == 13) e.preventDefault();
 
-    if (e.which == 13) {
-        efectivos = document.getElementById("efectivos").value;
+    const valActual = (document.getElementById("efectivos").value || "").trim();
+    const helpEl = document.getElementById("helpEfectivo");
+    if (helpEl) {
+        if (valActual !== "" && (!e || e.which != 13)) {
+            helpEl.className = "form-text text-info font-weight-bold";
+            helpEl.innerHTML = "<i class='fas fa-keyboard'></i> Presione Enter para calcular el cambio";
+        } else if (valActual === "") {
+            helpEl.className = "form-text text-info font-weight-bold d-none";
+        }
+    }
+
+    if (e && e.which == 13) {
+        efectivos = valActual;
         cambio = efectivos - Pagar;
         document.getElementById("devolver").value = new Intl.NumberFormat().format(cambio);
         let base_url = '/';
@@ -439,8 +450,18 @@ function efectivo(e) {
         http.send(new FormData(frm));
         http.onreadystatechange = function() {
             if (this.readyState == 4 && this.status == 200) {
-                const resp = JSON.parse(this.responseText);
+                let resp;
+                try {
+                    resp = JSON.parse(this.responseText);
+                } catch (err) {
+                    window.location.href = base_url;
+                    return;
+                }
                 if (resp.modificado == true) {
+                    if (helpEl) {
+                        helpEl.className = "form-text text-success font-weight-bold";
+                        helpEl.innerHTML = "<i class='fas fa-check-circle'></i> Cambio calculado";
+                    }
                     Swal.fire({
                         position: 'top-end',
                         icon: 'success',
@@ -449,6 +470,9 @@ function efectivo(e) {
                         timer: 2200
                     })
                 } else {
+                    if (helpEl) {
+                        helpEl.className = "form-text text-info font-weight-bold d-none";
+                    }
                     Swal.fire({
                             position: 'top-end',
                             icon: 'error',
@@ -470,6 +494,10 @@ function cerrarVenta() {
 
     $('#cerrarVenta').modal('show');
     document.getElementById("valor_pagar").value = totalPago;
+    document.getElementById("efectivos").value = "";
+    document.getElementById("devolver").value = "";
+    const helpEl = document.getElementById("helpEfectivo");
+    if (helpEl) helpEl.className = "form-text text-info font-weight-bold d-none";
 }
 
 //generar venta
