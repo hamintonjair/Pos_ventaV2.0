@@ -27,19 +27,25 @@ function buscarCodigoVenta(e) {
                         timer: 2200
                     })
                     $("#descripcion").val("Descripcion del producto");
-                    $("#cantidad").val("0.00");
+                    $("#cantidad").val("0.00").prop('disabled', true).removeAttr('max');
+                    $("#stock_disponible").addClass('d-none').text('');
                     $("#precio").val("0.00");
                     $("#sub_total").val("0.00");
                     $("#iva").val("0.00");
                     $("#precio").focus();
 
                 } else {
+                    const stockDisp = parseInt(resp[0].cantidad, 10) || 0;
                     $("#nombre").val("");
                     $("#descripcion").val(resp[0].descripcion);
                     $("#precio").val(resp[0].precio_venta);
                     $("#iva").val(resp[0].iva);
                     $("#id").val(resp[0].id);
-                    $("#cantidad").removeAttr('disabled');
+                    $("#cantidad").removeAttr('disabled').attr('max', stockDisp);
+                    $("#stock_disponible")
+                        .removeClass('d-none badge-info badge-warning badge-danger')
+                        .addClass(stockDisp <= 5 ? 'badge-warning' : 'badge-info')
+                        .text('Stock: ' + stockDisp);
                     $("#cantidad").val("");
                     $("#cantidad").focus();
 
@@ -78,19 +84,25 @@ function buscarNombre() {
                     timer: 2200
                 })
                 $("#descripcion").val("Descripcion del producto");
-                $("#cantidad").val("0.00");
+                $("#cantidad").val("0.00").prop('disabled', true).removeAttr('max');
+                $("#stock_disponible").addClass('d-none').text('');
                 $("#precio").val("0.00");
                 $("#sub_total").val("0.00");
                 $("#iva").val("0.00");
                 $("#precio").focus();
 
             } else {
+                const stockDisp = parseInt(resp[0].cantidad, 10) || 0;
                 $("#nombre").val("");
                 $("#descripcion").val(resp[0].descripcion);
                 $("#precio").val(resp[0].precio_venta);
                 $("#iva").val(resp[0].iva);
                 $("#id").val(resp[0].id);
-                $("#cantidad").removeAttr('disabled');
+                $("#cantidad").removeAttr('disabled').attr('max', stockDisp);
+                $("#stock_disponible")
+                    .removeClass('d-none badge-info badge-warning badge-danger')
+                    .addClass(stockDisp <= 5 ? 'badge-warning' : 'badge-info')
+                    .text('Stock: ' + stockDisp);
                 $("#cantidad").val("");
                 $("#cantidad").focus();
 
@@ -217,7 +229,8 @@ function agregarProductoVenta() {
                     $("#id").val("");
                     cargarDetalle();
                     $("#precio").prop('disabled', true);
-                    $("#cantidad").prop('disabled', true);
+                    $("#cantidad").prop('disabled', true).removeAttr('max');
+                    $("#stock_disponible").addClass('d-none').text('');
                     $("#codigo2").focus();
                 } else if (resp.actualizado == true) {
                     Swal.fire({
@@ -231,7 +244,8 @@ function agregarProductoVenta() {
                     $("#id").val("");
                     cargarDetalle();
                     $("#precio").prop('disabled', true);
-                    $("#cantidad").prop('disabled', true);
+                    $("#cantidad").prop('disabled', true).removeAttr('max');
+                    $("#stock_disponible").addClass('d-none').text('');
                     $("#codigo2").focus();
                 } else {
                     Swal.fire({
